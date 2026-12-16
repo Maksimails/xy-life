@@ -168,7 +168,7 @@ textarea{width:100%;font:13px/1.5 Montserrat;color:var(--fg);background:var(--so
 .foot{text-align:center;font-size:10px;color:#8a8a8a;padding:16px 20px 40px;letter-spacing:.08em;line-height:1.6}
 .hide{display:none!important}
 @media(max-width:1150px){.wrap{grid-template-columns:1fr;justify-items:center}.wrap>div:nth-child(2){order:-1}.list{position:static;width:100%;max-width:430px;display:flex;flex-wrap:wrap}.list h4{width:100%}.list a{width:50%}.notes{position:static;max-width:430px;width:100%}.tablet{grid-template-columns:64px 1fr}.side .nav span{display:none}}
-@media(max-width:600px){.wrap{padding:0 0 20px;gap:14px}.top{padding:10px 14px;position:relative}.brand small{display:none}.seg button{padding:7px 9px;font-size:10px}.wrap>div:nth-child(2)>div:last-child{display:none}.list,.notes{border-radius:0;max-width:none}}
+@media(max-width:600px){.wrap{padding:0 0 20px;gap:14px}.top{padding:10px 14px;position:relative}.brand small{display:none}.seg button{padding:7px 9px;font-size:10px}.wrap>div:nth-child(2)>div:last-child{display:none}.wrap>div:nth-child(2){width:100%;justify-self:stretch}.list,.notes{border-radius:0;max-width:none}}
 .phone.full{width:100%!important;border:0;border-radius:0;box-shadow:none}.phone.full .notch,.phone.full .status,.phone.full .home{display:none}.phone.full .scr{top:0;padding-top:14px}
 .tablet{height:min(780px,max(560px,calc(100vh - 150px)))}
 </style></head><body>
@@ -534,7 +534,7 @@ document.querySelectorAll('#list a').forEach(a=>a.onclick=()=>{st.hist=[];st.she
 function buildBoard(){const keep=st.cur;if(!st.sel.item)st.sel={item:catalog[0],day:1,slot:3,guest:false};document.getElementById('board').innerHTML=order.map((id,i)=>{st.cur=id;return `<div class="bcell"><div class="cap"><span>${String(i+1).padStart(2,'0')}</span>${SC[id].t.toUpperCase()}</div><div class="phone ${st.theme=='dark'?'dark':''}" data-bid="${id}">${phoneHTML(id)}</div></div>`}).join('');st.cur=keep;st.notifs=0;animateIn(document.getElementById('board'));
  document.querySelectorAll('#board .phone').forEach(p=>p.onclick=()=>{st.hist=[];st.cur=p.dataset.bid;setView('member');render('fade')})}
 function fit(){const ph=document.getElementById('phone'),w=document.getElementById('pwrap');if(!ph)return;const top=document.querySelector('.top').offsetHeight;
- if(innerWidth<600){ph.classList.add('full');ph.style.transform='';w.style.width='100%';w.style.height='';ph.style.height=(window.innerHeight-top)+'px';return}
+ if(innerWidth<600){ph.classList.add('full');ph.style.transform='';w.style.width='100%';w.style.height='';ph.style.height=(window.innerHeight-top-2)+'px';return}
  ph.classList.remove('full');ph.style.height='';const s=Math.min(1,(window.innerHeight-top-64)/864,(innerWidth-40)/410);ph.style.transformOrigin='top left';ph.style.transform='scale('+s+')';w.style.width=(410*s)+'px';w.style.height=(864*s)+'px'}
 addEventListener('resize',fit);
 const h=location.hash.slice(1);
