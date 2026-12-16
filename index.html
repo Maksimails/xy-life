@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XY Life · App mockups v8</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#ececec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,-apple-system,sans-serif;color:#111;background:var(--page);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 26px;background:#fff;border-bottom:1px solid #e5e5e5;position:sticky;top:0;z-index:50}
+.brand{font-weight:800;letter-spacing:.25em;font-size:15px}
+.brand small{display:block;font-weight:500;letter-spacing:.1em;font-size:9px;color:#8a8a8a;margin-top:3px}
+.seg{display:inline-flex;border:1px solid #111;border-radius:10px;overflow:hidden}
+.seg button{font:600 11px Montserrat;letter-spacing:.08em;background:#fff;color:#111;border:0;padding:9px 13px;cursor:pointer;text-transform:uppercase;transition:.2s}
+.seg button.on{background:#111;color:#fff}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wrap{display:grid;grid-template-columns:230px 410px minmax(260px,1fr);gap:26px;padding:26px;max-width:1380px;margin:auto}
+.list{background:#fff;padding:14px;border:1px solid #e5e5e5;border-radius:14px;height:fit-content;position:sticky;top:86px}
+.list h4{font-size:9px;letter-spacing:.2em;color:#8a8a8a;margin:10px 0 4px}
+.list a{display:flex;gap:10px;font-size:12px;padding:7px 6px;color:#111;text-decoration:none;cursor:pointer;border-left:2px solid transparent;border-radius:4px}
+.list a b{color:#8a8a8a;font-weight:600;width:18px}
+.list a.on{border-left-color:#111;background:#f4f4f4;font-weight:600}
+.notes{background:#fff;padding:22px 24px;border:1px solid #e5e5e5;border-radius:14px;height:fit-content;position:sticky;top:86px}
+.notes .kk{font-size:9px;letter-spacing:.2em;color:#8a8a8a;font-weight:700}
+.notes h2{font-size:21px;margin:6px 0 4px}
+.notes .why{font-size:12.5px;color:#555;line-height:1.55;margin-bottom:12px}
+.notes h5{font-size:10px;letter-spacing:.16em;margin:14px 0 6px}
+.notes li{font-size:12px;line-height:1.5;margin:0 0 5px 16px}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.12em;border:1px solid #111;padding:3px 7px;margin:0 6px 6px 0;border-radius:4px}
+.tag.f{background:#111;color:#fff}
+.try{font-size:11.5px;background:#f4f4f4;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.5}
+/* ===== phone ===== */
+.phone{--bg:#fff;--fg:#111;--mut:#6b6b6b;--mut2:#9a9a9a;--card:#fff;--soft:#f3f3f3;--line:#e8e8e8;--inv:#111;--invfg:#fff;--invmut:#b5b5b5;--acc:#111;--accfg:#fff;
+ width:390px;height:844px;background:var(--bg);color:var(--fg);border-radius:48px;border:10px solid #0b0b0b;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.2);transition:background .4s,color .4s}
+.phone.dark{--bg:#0a0a0a;--fg:#f2f2f2;--mut:#a3a3a3;--mut2:#777;--card:#151515;--soft:#1c1c1c;--line:#262626;--inv:#f1f1f1;--invfg:#111;--invmut:#555;--acc:#f2f2f2;--accfg:#111}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;height:32px;background:#000;border-radius:20px;z-index:20}
+.status{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 6px;font-size:13px;font-weight:600;position:relative;z-index:10}
+.scr{position:absolute;top:50px;bottom:0;left:0;right:0;overflow-y:auto;overflow-x:hidden;padding:6px 20px 112px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.push{animation:push .38s cubic-bezier(.2,.8,.2,1)}
+.scr.pop{animation:pop .38s cubic-bezier(.2,.8,.2,1)}
+.scr.fade{animation:fade .3s ease}
+@keyframes push{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.scr>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.scr>*:nth-child(2){animation-delay:.04s}.scr>*:nth-child(3){animation-delay:.08s}.scr>*:nth-child(4){animation-delay:.12s}.scr>*:nth-child(5){animation-delay:.16s}.scr>*:nth-child(6){animation-delay:.2s}.scr>*:nth-child(7){animation-delay:.24s}.scr>*:nth-child(n+8){animation-delay:.28s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:86px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:10px;z-index:15}
+.tabbar div{font-size:9.5px;font-weight:600;color:var(--mut2);text-align:center;cursor:pointer;width:64px;transition:color .2s,transform .15s}
+.tabbar div:active{transform:scale(.9)}
+.tabbar div.on{color:var(--fg)}
+.tabbar svg{display:block;margin:0 auto 4px;width:22px;height:22px}
+.tabbar div.on svg{animation:pop2 .35s}
+@keyframes pop2{50%{transform:scale(1.2)}}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--fg);z-index:25}
+.k{font-size:9.5px;letter-spacing:.2em;font-weight:700;color:var(--mut2);text-transform:uppercase}
+.h1{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.h2{font-size:17px;font-weight:700}
+.p{font-size:13px;line-height:1.5;color:var(--mut)}
+.sm{font-size:11px;color:var(--mut2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;background:var(--card);transition:transform .15s,background .4s,border-color .4s}
+.card.g{background:var(--soft);border-color:var(--soft)}
+.inv{background:var(--inv)!important;color:var(--invfg)!important;border-color:var(--inv)!important}
+.inv .p,.inv .sm,.inv .k{color:var(--invmut)!important}
+.tap{cursor:pointer}.tap:active{transform:scale(.98)}
+.pill{display:inline-block;font-size:10.5px;font-weight:600;padding:6px 11px;border-radius:20px;border:1px solid var(--line);margin:0 6px 6px 0;white-space:nowrap;cursor:pointer;transition:.2s;background:var(--card);color:var(--fg)}
+.pill.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.btn{display:block;width:100%;text-align:center;background:var(--acc);color:var(--accfg);font:600 13px Montserrat;letter-spacing:.03em;padding:15px;border-radius:14px;border:0;cursor:pointer;margin-top:12px;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.btn.w{background:var(--invfg);color:var(--inv)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+.av.d{background:var(--acc);color:var(--accfg)}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;color:var(--fg)}
+.ic svg{width:18px;height:18px}
+.inv .ic{background:rgba(127,127,127,.2);color:inherit}
+.chev{color:var(--mut2);font-size:18px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fg);border-radius:3px;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.inv .bar{background:rgba(127,127,127,.35)}.inv .bar i{background:var(--invfg)}
+@keyframes grow{from{width:0!important}}
+.cred{font-size:10px;font-weight:700;border:1px solid var(--fg);border-radius:6px;padding:3px 6px;white-space:nowrap}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--acc);position:relative;flex:none;cursor:pointer;transition:background .25s}
+.sw:after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:var(--accfg);transition:left .25s cubic-bezier(.2,.8,.2,1)}
+.sw.off{background:var(--line)}.sw.off:after{left:3px;background:#fff}
+.chat{max-width:80%;padding:11px 13px;border-radius:16px;font-size:12.5px;line-height:1.45;margin:8px 0;animation:up .35s both}
+.chat.me{background:var(--acc);color:var(--accfg);margin-left:auto;border-bottom-right-radius:4px}
+.chat.them{background:var(--soft);border-bottom-left-radius:4px}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mut2);margin-right:3px;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.2;transform:translateY(-2px)}}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px 0;text-align:center;font-size:12px;font-weight:600;cursor:pointer;transition:.18s}
+.slot.on{background:var(--acc);color:var(--accfg);border-color:var(--acc);transform:scale(1.04)}
+.slot.x{color:var(--mut2);text-decoration:line-through;cursor:not-allowed;opacity:.5}
+.day{text-align:center;flex:1;padding:8px 0;border-radius:12px;border:1px solid var(--line);cursor:pointer;transition:.18s}
+.day.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bcard{border-radius:20px;background:linear-gradient(135deg,#050505,#2c2c2c);color:#fff;padding:22px;height:212px;position:relative;overflow:hidden;cursor:pointer;transition:transform .5s}
+.bcard:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);animation:shine 4s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.bcard .lines{position:absolute;inset:0;opacity:.14}
+.dark .bcard{border:1px solid #333}
+.ringv circle.v{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dotin{opacity:0;animation:fade .4s forwards}
+.banner{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--soft);margin:12px 0;position:relative;overflow:hidden}
+.banner .x{position:absolute;right:12px;top:8px;cursor:pointer;color:var(--mut2)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.blur .val{filter:blur(6px);transition:filter .3s}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:26px 26px 0 0;padding:14px 20px 40px;z-index:40;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:sheet .4s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:35;animation:fadeo .3s}
+@keyframes fadeo{from{opacity:0}}
+.toast{position:absolute;left:16px;right:16px;top:56px;z-index:45;background:var(--acc);color:var(--accfg);border-radius:16px;padding:13px 16px;font-size:12.5px;font-weight:600;display:flex;gap:10px;align-items:center;animation:toast 3s forwards}
+@keyframes toast{0%{transform:translateY(-120%);opacity:0}10%,85%{transform:none;opacity:1}100%{transform:translateY(-120%);opacity:0}}
+.check{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--accfg);display:flex;align-items:center;justify-content:center;margin:0 auto;animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(0)}}
+.check path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .3s forwards}
+.qr{width:220px;height:220px;margin:0 auto;padding:14px;background:#fff;border-radius:20px;display:grid;grid-template-columns:repeat(21,1fr)}
+.qr i{background:#fff}.qr i.b{background:#111}
+.countdown{height:4px;background:var(--line);border-radius:2px;overflow:hidden;width:220px;margin:12px auto}
+.countdown i{display:block;height:100%;background:var(--fg);animation:cd 30s linear infinite}
+@keyframes cd{from{width:100%}to{width:0}}
+.chk{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--mut2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex:none}
+.chk.on{background:var(--acc);border-color:var(--acc);color:var(--accfg);animation:pop2 .3s}
+.badge{position:absolute;top:-3px;right:14px;min-width:16px;height:16px;border-radius:8px;background:#e5484d;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+/* ===== staff tablet ===== */
+.staffwrap{padding:26px;max-width:1380px;margin:auto}
+.tablet{--bg:#fff;--fg:#111;--mut:#6b6b6b;--mut2:#9a9a9a;--card:#fff;--soft:#f3f3f3;--line:#e8e8e8;--acc:#111;--accfg:#fff;--inv:#111;--invfg:#fff;--invmut:#b5b5b5;
+ background:var(--bg);color:var(--fg);border:12px solid #0b0b0b;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.2);display:grid;grid-template-columns:210px 1fr;height:780px;overflow:hidden;transition:background .4s,color .4s}
+.tablet.dark{--bg:#0a0a0a;--fg:#f2f2f2;--mut:#a3a3a3;--mut2:#777;--card:#151515;--soft:#1c1c1c;--line:#262626;--acc:#f2f2f2;--accfg:#111;--inv:#f1f1f1;--invfg:#111;--invmut:#555}
+.side{border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.side .nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mut);transition:.2s}
+.side .nav.on{background:var(--soft);color:var(--fg)}
+.side .nav svg{width:18px;height:18px}
+.main{overflow-y:auto;padding:24px 28px}
+.main>*{animation:up .45s both}
+.main>*:nth-child(2){animation-delay:.05s}.main>*:nth-child(3){animation-delay:.1s}.main>*:nth-child(n+4){animation-delay:.15s}
+.cols{display:grid;gap:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font-size:9.5px;letter-spacing:.14em;color:var(--mut2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line)}
+.tbl tr.tap:hover td{background:var(--soft)}
+.chip{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--soft)}
+.chip.r{background:#fde8e8;color:#b42318}.chip.y{background:#fff4db;color:#9a6700}.chip.gr{background:#e3f6ea;color:#1a7f45}
+.tablet.dark .chip.r{background:#3a1515;color:#ff9b9b}.tablet.dark .chip.y{background:#3a2e10;color:#f3c969}.tablet.dark .chip.gr{background:#12301f;color:#7ee2a8}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.kpi .n{font-size:26px;font-weight:700;margin-top:4px}
+.mach{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);font-size:12px}
+.mach .st{font-size:10px;font-weight:700;margin-top:6px}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--fg)}
+textarea{width:100%;font:13px/1.5 Montserrat;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;min-height:110px}
+.board{display:none;padding:26px;gap:34px;flex-wrap:wrap;justify-content:center}
+.board.on{display:flex}
+.bcell{width:312px;height:715px}
+.bcell .phone{transform:scale(.8);transform-origin:top left}
+.bcell .cap{font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
+.bcell .cap span{color:#8a8a8a;margin-right:6px}
+.foot{text-align:center;font-size:10px;color:#8a8a8a;padding:16px 20px 40px;letter-spacing:.08em;line-height:1.6}
+.hide{display:none!important}
+@media(max-width:1150px){.wrap{grid-template-columns:1fr;justify-items:center}.wrap>div:nth-child(2){order:-1}.list{position:static;width:100%;max-width:430px;display:flex;flex-wrap:wrap}.list h4{width:100%}.list a{width:50%}.notes{position:static;max-width:430px;width:100%}.tablet{grid-template-columns:64px 1fr}.side .nav span{display:none}}
+@media(max-width:440px){.wrap{padding:10px}.phone{transform:scale(.92);transform-origin:top center}}
+</style></head><body>
+<div class="top">
+ <div class="brand">X / Y &nbsp;LIFE<small>APP MOCKUPS · VERSION 8 · LAUNCH TARGET END OF JANUARY 2027 · MADE BY MAKSIM POPOV, CXO</small></div>
+ <div class="ctrls">
+  <div class="seg" id="viewSeg"><button data-v="member" class="on">Member app</button><button data-v="staff">Doctor & staff</button><button data-v="board">All screens</button></div>
+  <div class="seg" id="themeSeg"><button data-t="light" class="on">Light</button><button data-t="dark">Dark</button></div>
+ </div>
+</div>
+<div class="wrap" id="memberView">
+ <div class="list" id="list"></div>
+ <div><div class="phone" id="phone"></div><div style="text-align:center;font-size:11px;color:#8a8a8a;margin-top:12px">Everything is clickable: cards, tabs, slots, toggles, chat. Try booking a session.</div></div>
+ <div class="notes" id="notes"></div>
+</div>
+<div class="staffwrap hide" id="staffView"><div class="tablet" id="tablet"></div><div style="text-align:center;font-size:11px;color:#8a8a8a;margin-top:12px">Staff app (tablet and desktop). Switch roles on the left: Doctor, Coach, Concierge, Technician, Management.</div></div>
+<div class="board" id="board"></div>
+<div class="foot">XY LIFE · MOCKUPS V8 FOR THE XY CORE TEAM · SAMPLE MEMBER AND DATA ARE FICTIONAL · NOT FOR CLINICAL USE<br>Credits are issued monthly and expire at month end · cancellation free until 24 h, 50% inside 24 h, 100% no-show</div>
+<script>
+const P=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={week:P('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),bp:P('<path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6"/><path d="M8 7h8M8 17h8"/>'),book:P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),coach:P('<path d="M4 5h16v11H9l-5 4z"/>'),me:P('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),moon:P('<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>'),drop:P('<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'),heart:P('<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>'),bolt:P('<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>'),wave:P('<path d="M2 12h4l2-5 4 10 3-7 2 2h5"/>'),snow:P('<path d="M12 2v20M3 7l18 10M21 7 3 17"/>'),ring:P('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/>'),lock:P('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),vid:P('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'),users:P('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.5-5 7-5s6 1.5 7 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 5 4"/>'),doc:P('<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>'),wallet:P('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M5 6l10-3 2 3"/>'),bell:P('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'),qr:P('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-7"/>'),mic:P('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),send:P('<path d="M4 12 20 4l-6 16-3-7z"/>'),sun:P('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'),screen:P('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),steth:P('<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-3"/><circle cx="21" cy="11" r="2"/>'),desk:P('<path d="M3 10h18M5 10v10M19 10v10M8 6h8l2 4H6z"/>'),tool:P('<path d="M14 6a4 4 0 0 0 5 5L10 20a2 2 0 0 1-3-3l9-9"/>'),chart:P('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'),check:P('<path d="m5 12 5 5 9-10"/>')};
+
+/* ===== state ===== */
+const st={theme:'light',cur:'week',hist:[],privacy:false,credits:25,month:25,banner:true,
+ bookings:[{n:'Avacura thermo-contrast',t:'Today · 10:30',where:'Longevity Lounge',cr:2,ic:'snow'},{n:'Deep Sleep Ritual',t:'Today · 19:30',where:'XY Sensory cabin',cr:3,ic:'moon'}],
+ sel:{item:null,day:0,slot:null,guest:false},
+ logged:{walk:false,post:false,breath:true},
+ chat:[['them','Saw your HRV trend: up 9% this week. Great work keeping the lunch walks.'],['them','You fly to Singapore Monday, so I added a hotel version of Tuesday\'s session.'],['me','Perfect. Can I swap Friday strength for HBOT? Legs are heavy.'],['them','Yes. HBOT is held for Friday 16:00, 3 credits. Confirm?']],chatAct:true,
+ rsvp:{supper:true,breath:false,talk:false,council:false},
+ cons:{care:1,coach:1,genome:1,research:0,photos:0,ai:1},disc:true,
+ notifs:3,sheet:null,toast:null,
+ staff:{role:'doctor',open:null,signed:{},draft:null,arr:{},sessions:{2:{left:14}},clean:{},coachSent:false}};
+
+const catalog=[
+ {id:'avacura',n:'Avacura thermo-contrast',d:'25 min',cr:2,ic:'snow',f:'Thermal',note:'UV-C cleaning between members'},
+ {id:'hbot',n:'HBOT oxygen chamber',d:'60 min · nurse present',cr:3,ic:'drop',f:'Recovery',note:'Medical screening required'},
+ {id:'neuro',n:'Neurofeedback with EEG',d:'45 min',cr:3,ic:'wave',f:'Neuro'},
+ {id:'red',n:'Red light + compression boots',d:'30 min',cr:1,ic:'heart',f:'Recovery'},
+ {id:'ihht',n:'IHHT Hypox breath',d:'40 min · nurse present',cr:2,ic:'bolt',f:'Performance'},
+ {id:'sensory',n:'XY Sensory cabin',d:'40 min',cr:3,ic:'moon',f:'Neuro'},
+ {id:'nad',n:'NAD IV',d:'90 min · doctor approval',cr:6,ic:'drop',f:'IV'},
+ {id:'pilates',n:'Reformer Pilates class',d:'50 min · 6 spots',cr:1,ic:'users',f:'Classes'}];
+
+/* ===== helpers ===== */
+const tabs=[["week","Week","week"],["bp","Blueprint","blueprint"],["book","Book","book"],["coach","Coach","coach"],["me","Me","me"]];
+const tabOf={week:'week',plan:'week',notifs:'week',checkin:'week',blueprint:'bp',marker:'bp',genome:'bp',book:'book',slot:'book',done:'book',coach:'coach',live:'coach',me:'me',wallet:'me',community:'me',privacy:'me',results:'me'};
+const tabbar=()=>{const on=tabOf[st.cur];return '<div class="tabbar">'+tabs.map(t=>`<div class="${t[0]==on?'on':''}" data-tab="${t[2]}" style="position:relative">${I[t[0]]}${t[1]}${t[0]=='coach'&&st.chatAct?'<span class="badge">1</span>':''}</div>`).join('')+'</div>'};
+const li=(ic,t,s,right='<span class="chev">›</span>',act='')=>`<div class="li ${act?'tap':''}" ${act}><div class="ic">${I[ic]||ic}</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${t}</div><div class="sm">${s}</div></div>${right}</div>`;
+const go=id=>`data-go="${id}"`;
+const V=v=>`<span class="val">${v}</span>`;
+function spark(vals){const w=90,h=28,mn=Math.min(...vals),mx=Math.max(...vals);const d=vals.map((v,i)=>(i?'L':'M')+(i*w/(vals.length-1)).toFixed(1)+' '+(h-3-(v-mn)/(mx-mn||1)*(h-6)).toFixed(1)).join(' ');return `<svg width="${w}" height="${h}"><path class="draw" d="${d}" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`}
+function ringSvg(pct,big,small){const r=52,c=2*Math.PI*r;return `<div style="position:relative;width:120px;height:120px;flex:none" class="ringv"><svg width="120" height="120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="8"/><circle class="v" data-off="${c*(1-pct)}" cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" transform="rotate(-90 60 60)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:28px;font-weight:700" class="val" data-count="${big}">${big}</div><div style="font-size:9px;letter-spacing:.14em;font-weight:700;opacity:.6">${small}</div></div></div>`}
+function chart(pts,labels,opt){const w=330,h=150,p=26,X=i=>p+i*(w-2*p)/(labels.length-1),Y=v=>h-p-(v-opt.min)/(opt.max-opt.min)*(h-2*p);
+ let band=`<rect x="${p}" y="${Y(opt.band[1])}" width="${w-2*p}" height="${Y(opt.band[0])-Y(opt.band[1])}" fill="currentColor" fill-opacity=".06"/><text x="${w-p}" y="${Y(opt.band[1])-5}" font-size="9" text-anchor="end" fill="currentColor" fill-opacity=".5">optimal range</text>`;
+ let d=pts.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+ let tgt=opt.target?`<path d="M${X(pts.length-1)} ${Y(pts[pts.length-1])} L${X(labels.length-1)} ${Y(opt.target)}" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".5" fill="none"/><circle cx="${X(labels.length-1)}" cy="${Y(opt.target)}" r="5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/><text x="${X(labels.length-1)}" y="${Y(opt.target)-11}" font-size="10" text-anchor="middle" fill="currentColor" fill-opacity=".6">goal ${opt.target}</text>`:'';
+ let dots=pts.map((v,i)=>`<g class="dotin" style="animation-delay:${.4+i*.35}s"><circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${i==pts.length-1?'currentColor':'var(--bg)'}" stroke="currentColor" stroke-width="2"/><text x="${X(i)}" y="${Y(v)-11}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" class="val">${v}</text></g>`).join('');
+ let lab=labels.map((l,i)=>`<text x="${X(i)}" y="${h-5}" font-size="9" text-anchor="middle" fill="currentColor" fill-opacity=".5">${l}</text>`).join('');
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%">${band}${tgt}<path class="draw" d="${d}" fill="none" stroke="currentColor" stroke-width="2"/>${dots}${lab}</svg>`}
+const lines='<svg class="lines" viewBox="0 0 300 200"><g fill="none" stroke="#fff"><path d="M0 100 C 50 20 100 20 150 100 S 250 180 300 100"/><path d="M0 100 C 50 180 100 180 150 100 S 250 20 300 100"/><path d="M25 52v96M50 34v132M75 34v132M100 52v96M200 148V52M225 166V34M250 166V34M275 148V52" stroke-opacity=".6"/></g></svg>';
+function qr(){let s='';const seed=Date.now()/30000|0;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let b=f?((x%6==0||y%6==0||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)||x==20||y==20||x==14||y==14)&&!(x>13&&y>13)):((x*7+y*13+seed+x*y)%3==0);if(f&&x>13&&y<7)b=(x==14||x==20||y==0||y==6||(x>15&&x<19&&y>1&&y<5));if(f&&x<7&&y>13)b=(x==0||x==6||y==14||y==20||(x>1&&x<5&&y>15&&y<19));if(f&&x<7&&y<7)b=(x==0||x==6||y==0||y==6||(x>1&&x<5&&y>1&&y<5));s+=`<i class="${b?'b':''}"></i>`}return `<div class="qr">${s}</div>`}
+
+/* ===== screens ===== */
+const SC={};
+SC.welcome={g:'Onboarding',t:'Welcome',dark:1,mvp:1,
+ why:'First open after the Founders Circle contract and deposit. It should feel like receiving the black card.',
+ fn:['Invite from CRM after payment; name, tier and founder seat pre-filled','Passwordless sign-in: passkey or Face ID, fallback one-time code','Digital member card issued at once, added to Apple or Google Wallet'],
+ tryit:'Tap the card to flip it, then Begin setup.',
+ h:()=>`<div style="padding-top:34px"><div class="k" style="color:#8a8a8a">Founders Circle · Seat 017 of 88</div>
+ <div class="h1" style="font-size:34px;margin:14px 0;color:#fff">Welcome to XY,<br>Miguel.</div>
+ <div class="p" style="color:#bdbdbd">More life to live. Your Blueprint, your plan, your bookings and your team, in one private place.</div>
+ <div class="bcard" data-act="flip" id="bc" style="margin:26px 0 6px">${lines}<div class="row" style="position:relative"><div style="font-weight:800;letter-spacing:.3em">X / Y</div><div style="font-size:10px;color:#aaa;letter-spacing:.14em">FOUNDER</div></div><div style="position:absolute;bottom:22px;left:22px"><div style="font-size:10px;color:#aaa;letter-spacing:.14em">XY PERFORMANCE</div><div style="font-size:17px;font-weight:700;margin-top:4px">Miguel Reyes</div><div style="font-size:11px;color:#aaa;margin-top:2px">Member since Jan 2027 · No. 017</div></div></div>
+ <button class="btn w" ${go('consent')} style="background:#fff;color:#111">Begin setup · 3 minutes</button>
+ <div class="sm" style="text-align:center;margin-top:14px;color:#777">Sign in with Face ID · passkey · one-time code</div></div>`};
+SC.consent={g:'Onboarding',t:'Consent & devices',mvp:1,
+ why:'Consent per purpose, stored in the consent ledger, and devices connected early so the 2–4 week baseline is ready for the doctor.',
+ fn:['Toggles per purpose, each versioned and time-stamped (RA 10173)','Required consents explained, optional ones off by default','One wearable aggregator: Oura, Apple Health, Garmin, Whoop, Withings','Black box kit (ring, band, CGM) linked by staff'],
+ tryit:'Switch the toggles, connect Apple Health.',
+ h:()=>`<div class="k" style="margin-top:14px">Step 2 of 3</div><div class="h1" style="margin:8px 0 6px">Your data, your rules</div><div class="p">Choose what XY may use. Change it any time in Privacy.</div>
+ <div class="card" style="padding:4px 16px">${[['care','Care by the XY medical team','Required for Blueprint and plans'],['coach','Coaching and plan updates','Coach sees sessions and wearables'],['genome','Genome storage in the XY vault','Encrypted, named doctors only'],['ai','AI assistance for your team','Drafts are always checked by a person'],['research','Anonymous research','Helps improve programmes'],['photos','Photos and testimonials','We always ask again first']].map(c=>`<div class="row" style="padding:11px 0;border-bottom:1px solid var(--line)"><div><div style="font-size:13px;font-weight:600">${c[1]}</div><div class="sm">${c[2]}</div></div><div class="sw ${st.cons[c[0]]?'':'off'}" data-act="cons:${c[0]}"></div></div>`).join('')}</div>
+ <div class="h2" style="margin-top:16px">Connect your devices</div><div class="sm">For your baseline</div>
+ <div class="card" style="padding:4px 16px">${li('ring','Oura Ring','Connected · sleep and HRV','<span class="cred">✓</span>')}${li('heart','Apple Health','Steps, workouts, heart rate',st.apple?'<span class="cred">✓</span>':'<span class="pill on" data-act="apple" style="margin:0">Connect</span>')}${li('drop','CGM patch (XY black box)','Applied at your Blueprint visit','<span class="sm">Pending</span>')}</div>
+ <button class="btn" ${go('week')}>Continue</button>`};
+SC.week={g:'Core tabs',t:'My Week (home)',mvp:1,
+ why:'Opens on feeling and focus, not on a lab chart. The first day of each month shows the new monthly credits.',
+ fn:['Monthly credits banner on the 1st: new credits issued, use by month end','Focus card from the active plan with adherence','Today: bookings with check-in (QR) and reschedule','Coach note, approved by the coach','Last night: wearable tiles with 7-day trend','Personalised suggestion and next club event'],
+ tryit:'Tap the bell, the focus card, a booking, or Check in.',
+ h:()=>`<div class="row" style="margin-top:10px"><div><div class="sm">Monday, 3 May</div><div class="h1" style="font-size:23px">Good morning, Miguel</div></div><div style="display:flex;gap:8px"><div class="ic tap" data-act="theme" title="Dark mode">${st.theme=='dark'?I.sun:I.moon}</div><div class="ic tap" ${go('notifs')} style="position:relative">${I.bell}${st.notifs?`<span class="badge" style="right:-4px">${st.notifs}</span>`:''}</div></div></div>
+ ${st.banner?`<div class="banner inv"><div class="ic">${I.wallet}</div><div style="flex:1"><div style="font-size:13px;font-weight:700">May credits are in: 25</div><div class="sm">Use them by 31 May. Unused credits do not carry over.</div></div><span class="x" data-act="banner">✕</span></div>`:''}
+ <div class="card tap" ${go('plan')}><div class="k">This week's focus · Week 5 of 12</div><div class="h2" style="margin:6px 0 4px">Deeper sleep, steadier glucose</div><div class="p">4 of 6 sessions done · 2 home practices left</div><div class="bar" style="margin-top:12px"><i style="width:66%"></i></div></div>
+ <div class="row" style="margin-top:14px"><div class="h2">Today</div><div class="sm tap" data-tab="book">Book more ›</div></div>
+ <div class="card" style="padding:4px 16px">${st.bookings.map((b,i)=>li(b.ic,b.n,`${b.t} · ${b.where} · ${b.cr} cr`,i==0?'<span class="pill on" data-act="checkin" style="margin:0">Check in</span>':'<span class="chev">›</span>',i==0?'':go('slot'))).join('')}</div>
+ <div class="card g tap" data-tab="coach"><div class="row"><div class="av d">ZP</div><div style="flex:1"><div style="font-size:12px;font-weight:700">Note from Coach Zach</div><div class="p" style="font-size:12px">Your HRV is up 9% this week. Keep the lunch walks; Thursday's strength moves to Friday.</div></div></div></div>
+ <div class="h2" style="margin-top:14px">Last night</div>
+ <div class="g2" style="margin-top:8px">${[['Sleep','7h 12m',[6.1,6.4,6.2,6.8,7,6.9,7.2]],['HRV','58 ms',[49,50,53,52,55,57,58]],['Resting HR','56 bpm',[61,60,60,58,58,57,56]],['Glucose in range','94%',[82,85,88,90,91,93,94]]].map(m=>`<div class="card tap" style="margin:0;padding:12px" ${go('marker')}><div class="sm">${m[0]}</div><div style="font-size:19px;font-weight:700;margin:2px 0" class="val">${m[1]}</div>${spark(m[2])}</div>`).join('')}</div>
+ <div class="card tap" ${go('community')} style="margin-top:12px"><div class="k">Club</div><div class="row"><div><div style="font-size:13px;font-weight:700;margin-top:4px">Glucose Supper Club</div><div class="sm">Sat 8 May · 19:00 · 8 founders going</div></div><span class="pill ${st.rsvp.supper?'on':''}" data-act="rsvp:supper" style="margin:0">${st.rsvp.supper?'Going':'RSVP'}</span></div></div>`};
+SC.notifs={g:'Core tabs',t:'Notifications',mvp:1,
+ why:'One calm inbox. Notifications never show health values on the lock screen.',
+ fn:['Monthly credits issued (1st of month), credits running low, month-end reminder','Booking confirmations and reminders 24 h and 2 h before','Results ready to discuss (no values)','Coach replies, event invitations, waitlist offers'],
+ tryit:'Tap a notification to open it.',
+ h:()=>{st.notifs=0;return `<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div class="h1" style="margin:10px 0">Notifications</div>
+ <div class="card" style="padding:4px 16px">${li('wallet','25 May credits issued','Today 06:00 · use by 31 May','<span class="chev">›</span>',go('wallet'))}${li('book','Reminder: Avacura at 10:30','Today 08:30 · Longevity Lounge','<span class="chev">›</span>',go('week'))}${li('doc','Your doctor is ready to walk you through your Week 4 check','Yesterday','<span class="chev">›</span>',go('marker'))}${li('coach','Coach Zach replied','Yesterday','<span class="chev">›</span>','data-tab="coach"')}${li('users','Invitation: Founders Council dinner','Fri','<span class="chev">›</span>',go('community'))}${li('wallet','April credits: 6 expired','30 Apr · monthly credits do not roll over','')}</div>`}};
+SC.checkin={g:'Core tabs',t:'Check-in pass',dark:1,mvp:1,
+ why:'Arrive, tap phone or show the rotating QR. Credits are debited at check-in, not at booking.',
+ fn:['Rotating QR (30 s) and NFC; works offline at the door for 24 h','Check-in debits reserved credits and tells the concierge you arrived','Concierge sees preferences (drink, towel, music) before you reach the desk'],
+ tryit:'Tap I\'m here to simulate the scan.',
+ h:()=>`<div class="sm tap" data-back="1" style="margin-top:12px;color:#aaa">‹ Back</div><div style="text-align:center;margin-top:24px"><div class="k" style="color:#888">Longevity Lounge · Shangri-La The Fort</div><div class="h1" style="margin:10px 0 4px;color:#fff">Avacura · 10:30</div><div class="sm" style="color:#aaa">Hold near the reader or show this code</div></div>
+ <div style="margin-top:22px">${qr()}</div><div class="countdown"><i></i></div><div class="sm" style="text-align:center;color:#888">Code refreshes every 30 seconds</div>
+ <button class="btn" data-act="arrive" style="background:#fff;color:#111;margin-top:24px">I'm here</button>`};
+SC.blueprint={g:'Core tabs',t:'My Blueprint',mvp:1,
+ why:'The USP in one place: genome, mRNA, bloods, scans and wearables, interpreted and signed by a named doctor.',
+ fn:['XY Age (biological age) shown only after doctor sign-off','Doctor interpretation as text and voice note','Priorities ranked by the medical team, linked to markers and plan','Results library and outside-lab upload','Privacy mode blurs every value'],
+ tryit:'Tap Metabolic health, Genome insights, or the eye icon for privacy mode.',
+ h:()=>`<div class="row" style="margin-top:14px"><div class="k">XY Blueprint · Vital · signed 9 Apr 2027</div><div class="ic tap" data-act="privacy" title="Privacy mode">${P(st.privacy?'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10 10 0 0 1 12 5c5 0 9 4 10 7a13 13 0 0 1-3 4.2M6.1 6.1A13 13 0 0 0 2 12c1 3 5 7 10 7a10 10 0 0 0 4-.8"/>':'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}</div></div><div class="h1" style="margin:6px 0 12px">Your Blueprint</div>
+ <div class="card inv"><div class="row">${ringSvg(.72,'43.0','XY AGE')}<div style="flex:1"><div style="font-size:14px;font-weight:600"><span class="val">4.0 years</span> younger than your calendar age (47)</div><div class="sm" style="margin-top:6px">Next retest: Week 12 · 28 Jun</div></div></div></div>
+ <div class="card g"><div class="row" style="align-items:flex-start"><div class="av d">JD</div><div style="flex:1"><div style="font-size:12px;font-weight:700">Dr. Jacob Del Rosario · Medical Director</div><div class="p" style="font-size:12px">Strong cardio base. Our priorities: glucose control, deep sleep and keeping muscle as you lose 4 kg.</div><div class="row tap" data-act="voice" style="justify-content:flex-start;gap:8px;margin-top:8px"><span class="pill on" style="margin:0" id="vbtn">▶ 2:04</span><svg width="150" height="20" id="wave">${Array.from({length:30},(_,i)=>`<rect x="${i*5}" y="${10-((i*37)%9)}" width="3" height="${2+((i*37)%9)*2}" rx="1.5" fill="currentColor" opacity=".35"/>`).join('')}</svg></div></div></div></div>
+ <div class="h2" style="margin-top:14px">Your priorities</div>
+ <div class="card" style="padding:4px 16px">${li('drop','Metabolic health',`HbA1c ${V('5.8% → 5.6%')} at Week 4`,'<span class="chev">›</span>',go('marker'))}${li('moon','Sleep & recovery',`Deep sleep ${V('52 min')} · focus now`)}${li('heart','Cardio fitness',`VO2 max ${V('44')} · top 20% for age`)}${li('bolt','Body composition',`Lean mass kept · fat ${V('−1.2 kg')}`)}</div>
+ <div class="h2" style="margin-top:14px">Results library</div>
+ <div class="card" style="padding:4px 16px">${li('bp','Genome insights','Whole genome · 12 insights','<span class="chev">›</span>',go('genome'))}${li('wave','mRNA profiling','Baseline · retest at Month 12')}${li('doc','Blood biomarkers','38 markers · 3 to watch')}${li('ring','Body scan & VO2 max','Seca scan · VO2 test')}${li('doc','Results reports','Example report','<span class="chev">›</span>',go('results'))}${li('doc','Add outside results','Upload a lab PDF')}</div>`};
+SC.marker={g:'Core tabs',t:'Marker trend',mvp:1,
+ why:'Measure, change, prove: baseline, checkpoints and retest on one chart, with the optimal range and the goal.',
+ fn:['Timepoints from the programme definition','Optimal range set by the medical team','Dashed line to the goal at retest','"What changed" drafted by AI, approved by the doctor','Linked plan items and continuous data (CGM)'],
+ tryit:'Switch between HbA1c, Glucose and Deep sleep.',
+ h:()=>{const m=st.mk||'hba1c';const D={hba1c:{t:'HbA1c',u:'%',s:'Average blood sugar over about 3 months',pts:[5.8,5.6],lab:['Baseline','Week 4','Week 8','Retest'],o:{min:4.8,max:6.2,band:[4.8,5.4],target:5.3},big:'5.6%',delta:'−0.2 since baseline'},glu:{t:'Glucose in range',u:'%',s:'Share of the day your CGM glucose was in range',pts:[82,88,91,94],lab:['Wk 1','Wk 2','Wk 3','Wk 4'],o:{min:70,max:100,band:[90,100]},big:'94%',delta:'+12 points'},sleep:{t:'Deep sleep',u:'min',s:'Average per night, from your Oura ring',pts:[38,41,47,52],lab:['Wk 1','Wk 2','Wk 3','Wk 4'],o:{min:30,max:90,band:[60,90],target:null},big:'52 min',delta:'+14 min'}}[m];
+ return `<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div style="margin:12px 0 4px">${[['hba1c','HbA1c'],['glu','Glucose'],['sleep','Deep sleep']].map(x=>`<span class="pill ${m==x[0]?'on':''}" data-act="mk:${x[0]}">${x[1]}</span>`).join('')}</div><div class="h1" style="margin:6px 0">${D.t}</div><div class="p">${D.s}.</div>
+ <div class="card"><div class="row"><div><div style="font-size:30px;font-weight:700" class="val">${D.big}</div><div class="sm">Latest</div></div><span class="pill on" style="margin:0">${D.delta}</span></div>${chart(D.pts,D.lab,D.o)}</div>
+ <div class="card g"><div style="font-size:12px;font-weight:700">What changed</div><div class="p" style="font-size:12px;margin-top:4px">Since you started the Metabolic Reset, post-dinner spikes are smaller and your time in range rose from 82% to 94%.</div></div>
+ <div class="card"><div style="font-size:12px;font-weight:700">Linked to your plan</div><div style="margin-top:8px"><span class="pill" ${go('plan')}>Zone-2 3× week</span><span class="pill" ${go('community')}>Glucose Supper Club</span><span class="pill" ${go('plan')}>Post-dinner walk</span></div></div>
+ <div class="sm">Reviewed by Dr. J. Del Rosario. Not a diagnosis; talk to your doctor about any change.</div>`}};
+SC.genome={g:'Core tabs',t:'Genome insights',mvp:0,
+ why:'Whole genome sequencing turned into a few plain-language insights, tied to the plan.',
+ fn:['Only interpreted, doctor-approved insights; raw data stays in the genome vault','Evidence strength and action tag per insight','Serious risk findings released in a consult, never by notification','Medicine-response notes visible to doctors first'],
+ tryit:'Filter by category; tap an insight to expand.',
+ h:()=>{const f=st.gf||'All';const ins=[['Metabolism','Carbohydrate sensitivity','Your variants suggest a stronger glucose response to refined carbs. Your CGM confirmed it at breakfast.','Act on it','Strong · 3 genes'],['Sleep','Caffeine clears slowly','Keep coffee before 11:00, especially on training days.','Good to know','Moderate · 1 gene'],['Heart','Lipid handling','Normal processing of dietary fat. Keep your current omega-3 intake.','Good to know','Strong · 4 genes'],['Medicines','Medicine response notes','Shared with your XY doctor. Discuss before any new prescription.','For your doctor','Reviewed']];
+ return `<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div class="k" style="margin-top:12px">Whole genome · 3 billion letters · 23,000 genes</div><div class="h1" style="margin:6px 0 10px">Genome insights</div>
+ <div>${['All','Metabolism','Heart','Sleep','Medicines'].map(x=>`<span class="pill ${f==x?'on':''}" data-act="gf:${x}">${x}</span>`).join('')}</div>
+ ${ins.filter(i=>f=='All'||i[0]==f).map((i,n)=>`<div class="card tap" data-act="exp:${n}"><div class="row"><div class="k">${i[0]}</div><span class="cred">${i[3]}</span></div><div class="h2" style="margin:8px 0 4px">${i[1]}</div><div class="p" style="font-size:12px">${i[2]}</div>${st.exp==n?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><div class="sm">Evidence: ${i[4]}</div><div class="sm" style="margin-top:4px">In your plan: post-meal walks, lower refined carbs at breakfast</div></div>`:''}</div>`).join('')}
+ <div class="card g row"><div class="ic">${I.lock}</div><div class="sm" style="flex:1">Raw genome data is encrypted in the XY vault. Only your two named doctors can open it.</div></div>`}};
+SC.plan={g:'Core tabs',t:'My Optimize Plan',mvp:1,
+ why:'The Blueprint as a weekly routine across the eight foundations, with a reason for every change.',
+ fn:['Plan versions with author, approver and reason','Club sessions (bookable) and home practices (tap to log)','Adherence per foundation feeds coach view and health score','Travel mode and calendar sync'],
+ tryit:'Tick the home practices and watch adherence move.',
+ h:()=>{const done=Object.values(st.logged).filter(Boolean).length;return `<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div class="k" style="margin-top:12px">XY Optimize · Metabolic Reset · v3</div><div class="h1" style="margin:6px 0 4px">Your plan</div><div class="sm">Approved by Dr. Del Rosario · built with Coach Zach</div>
+ <div class="row" style="margin:14px 0 6px">${['M','T','W','T','F','S','S'].map((d,i)=>`<div style="text-align:center;flex:1"><div class="sm">${d}</div><div style="margin:4px auto 0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;${i==0?'background:var(--acc);color:var(--accfg)':'border:1px solid var(--line)'}">${3+i}</div></div>`).join('')}</div>
+ <div class="card" style="padding:4px 16px">${li('snow','Avacura thermo-contrast','Club · 10:30 · booked','<span class="cred">✓</span>')}${[['walk','bolt','Zone-2 walk, 40 min','Home · anytime'],['post','drop','Post-dinner walk','Home · 15 min'],['breath','wave','Box breathing','Home · 5 min before bed']].map(x=>li(x[1],x[2],x[3],`<div class="chk ${st.logged[x[0]]?'on':''}" data-act="log:${x[0]}">${st.logged[x[0]]?I.check:''}</div>`)).join('')}${li('moon','Deep Sleep Ritual','Club · 19:30 · booked','<span class="cred">✓</span>')}</div>
+ <div class="card"><div class="row"><div style="font-size:13px;font-weight:700">Today</div><div class="sm">${2+done} of 5 done</div></div><div class="bar" style="margin-top:8px"><i style="width:${(2+done)/5*100}%;transition:width .5s"></i></div></div>
+ <div class="h2" style="margin-top:14px">8 foundations this week</div>
+ <div class="card">${[['Mind & Movement',.8],['Thermal Rituals',1],['Recovery',.6],['Performance',.5],['Weight Management',.75],['Neurowellness',.4]].map(f=>`<div style="margin:8px 0"><div class="row"><div style="font-size:12px;font-weight:600">${f[0]}</div><div class="sm">${Math.round(f[1]*100)}%</div></div><div class="bar" style="margin-top:5px"><i style="width:${f[1]*100}%"></i></div></div>`).join('')}</div>
+ <div class="card g"><div style="font-size:12px;font-weight:700">Why this changed in v3</div><div class="p" style="font-size:12px">Added an evening walk after your CGM showed late spikes. Singapore 10–12 May: hotel version ready.</div></div>
+ <button class="btn o" data-act="toast:Plan added to your calendar">Add plan to my calendar</button>`}};
+SC.book={g:'Booking',t:'Book',mvp:1,
+ why:'One catalogue, filtered by the plan. Credit cost visible before the tap; this month\'s balance always on top.',
+ fn:['Same catalogue and prices as website, POS and finance model','Filters by foundation; For you ranked by plan','Safety notes (nurse present, doctor approval) on each item','Booking window by tier: 7 / 14 / 21 days','Rituals cohorts with seats left; concierge for special requests'],
+ tryit:'Pick a filter, then tap any session to book it.',
+ h:()=>{const f=st.bf||'For you';const items=catalog.filter(c=>f=='For you'||c.f==f);return `<div class="row" style="margin-top:14px"><div class="h1">Book</div><div style="text-align:right" class="tap" ${go('wallet')}><div style="font-size:20px;font-weight:700" data-count="${st.credits}">${st.credits}</div><div class="sm">May credits left</div></div></div>
+ <div style="margin:12px 0 4px;white-space:nowrap;overflow-x:auto;scrollbar-width:none">${['For you','Recovery','Thermal','Neuro','Performance','IV','Classes'].map(x=>`<span class="pill ${f==x?'on':''}" data-act="bf:${x}">${x}</span>`).join('')}</div>
+ <div class="row" style="margin:4px 0"><span class="sm">Longevity Lounge · Shangri-La The Fort</span><span class="sm tap" data-act="toast:Seven NEO rooftop opens in Phase 2">Change ›</span></div>
+ ${f=='For you'?`<div class="card inv tap" data-act="pick:avacura"><div class="k">Suggested by your plan</div><div class="row" style="margin-top:6px"><div><div class="h2">Avacura thermo-contrast</div><div class="sm">25 min · tomorrow 10:30 or 15:00</div></div><span class="cred" style="border-color:currentColor">2 cr</span></div></div>`:''}
+ <div class="card" style="padding:4px 16px">${items.map(c=>li(c.ic,c.n,c.d,`<span class="cred">${c.cr} cr</span>`,`data-act="pick:${c.id}"`)).join('')}</div>
+ <div class="card g tap" data-act="toast:4 seats left · added to your shortlist"><div class="row"><div><div style="font-size:12px;font-weight:700">XY Rituals cohort</div><div class="sm">Executive Brain · starts 1 Jun · 4 seats left</div></div><span class="chev">›</span></div></div>
+ <div class="card g tap" data-tab="coach"><div class="row"><div><div style="font-size:12px;font-weight:700">Ask the concierge</div><div class="sm">Book for a guest, a group or something special</div></div><span class="chev">›</span></div></div>`}};
+SC.slot={g:'Booking',t:'Choose a time',mvp:1,
+ why:'Only slots where a qualified staff member, the room and the machine are all free, including cleaning time.',
+ fn:['Slots from staff skills + room + machine, with cleaning buffer and warm-up blocks','Credits reserved at booking, debited at check-in','Cancellation: free until 24 h; 50% inside 24 h; 100% no-show','Waitlist on full slots; guest passes'],
+ tryit:'Choose a day and a time, toggle a guest, then Confirm.',
+ h:()=>{const c=st.sel.item||catalog[0];const days=[['Mon','3'],['Tue','4'],['Wed','5'],['Thu','6'],['Fri','7'],['Sat','8']];const full=[[0,1,5],[2],[0,3],[1,4],[],[2,3]][st.sel.day];const times=['09:00','09:30','10:00','10:30','11:00','14:00','15:00','16:00','17:30'];
+ return `<div class="sm tap" data-back="1" style="margin-top:12px">‹ Book</div><div class="h1" style="margin:12px 0 4px">${c.n}</div><div class="sm">${c.d} · ${c.cr} credits · ${c.note||'includes cleaning time'}</div>
+ <div class="row" style="margin:16px 0 10px;gap:6px">${days.map((d,i)=>`<div class="day ${i==st.sel.day?'on':''}" data-act="day:${i}"><div style="font-size:10px">${d[0]}</div><div style="font-weight:700">${d[1]}</div></div>`).join('')}</div>
+ <div class="k" style="margin:10px 0 8px">Available</div><div class="g3">${times.map((t,i)=>`<div class="slot ${full.includes(i)?'x':''} ${st.sel.slot==i?'on':''}" data-act="${full.includes(i)?'toast:Full · you are on the waitlist':'slot:'+i}">${t}</div>`).join('')}</div>
+ ${st.sel.slot!=null?`<div class="card g" style="margin-top:16px;animation:up .3s"><div class="row"><div class="sm">Session</div><div style="font-size:12px;font-weight:600">${days[st.sel.day][0]} ${days[st.sel.day][1]} May · ${times[st.sel.slot]}</div></div><div class="row" style="margin-top:6px"><div class="sm">Where</div><div style="font-size:12px;font-weight:600">Longevity Lounge · Room 2</div></div><div class="row" style="margin-top:6px"><div class="sm">Credits</div><div style="font-size:12px;font-weight:600">${c.cr} · ${st.credits-c.cr} left in May</div></div><div class="row" style="margin-top:6px"><div class="sm">Free cancellation</div><div style="font-size:12px;font-weight:600">until 24 h before</div></div></div>
+ <div class="row" style="margin-top:10px"><div class="sm">Bring a guest (6 passes left)</div><div class="sw ${st.sel.guest?'':'off'}" data-act="guest"></div></div>
+ <button class="btn" data-act="confirm">Confirm · ${c.cr} credits</button>`:'<div class="sm" style="margin-top:16px;text-align:center">Pick a time to continue</div>'}`}};
+SC.done={g:'Booking',t:'Booked',mvp:1,
+ why:'A short, satisfying confirmation. The booking appears on My Week at once.',
+ fn:['Confirmation with calendar add and directions','Reminder 24 h and 2 h before (push or WhatsApp)','Credits shown as reserved until check-in'],
+ tryit:'Go to My Week to see the new booking.',
+ h:()=>{const b=st.bookings[st.bookings.length-1];return `<div style="text-align:center;padding-top:110px"><div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></div><div class="h1" style="margin:22px 0 6px">You're booked</div><div class="p">${b.n}<br>${b.t} · ${b.where}</div><div class="card g" style="margin-top:22px;text-align:left"><div class="row"><div class="sm">Credits reserved</div><div style="font-weight:700">${b.cr}</div></div><div class="row" style="margin-top:6px"><div class="sm">May credits left</div><div style="font-weight:700" data-count="${st.credits}">${st.credits}</div></div></div><button class="btn" data-tab="week">See My Week</button><button class="btn o" data-act="toast:Added to your calendar">Add to calendar</button></div>`}};
+SC.coach={g:'Team',t:'My Coach',mvp:1,
+ why:'A real person, with actions inside the chat. AI drafts help the coach answer fast; the coach always sends.',
+ fn:['Chat with text, voice and short video; read receipts','Action chips: confirm booking, swap session, accept plan change','Weekly check-in form feeds the health score','Symptom keywords alert the nurse on duty'],
+ tryit:'Confirm the HBOT chip, or type a message and send.',
+ h:()=>`<div class="row" style="margin-top:12px"><div class="row" style="gap:10px"><div class="av d">ZP</div><div><div style="font-size:14px;font-weight:700">Coach Zach <span class="live" style="margin-left:4px"></span></div><div class="sm">Online · replies within 2 hours</div></div></div><div class="ic tap" ${go('live')}>${I.vid}</div></div>
+ <div class="card g tap" data-act="toast:Check-in saved · thank you"><div class="k">Weekly check-in · due Sunday</div><div class="row" style="margin-top:6px"><div style="font-size:12px">Energy, sleep, stress, travel · 2 min</div><span class="pill on" style="margin:0">Start</span></div></div>
+ <div id="msgs">${st.chat.map(m=>`<div class="chat ${m[0]}">${m[1]}</div>`).join('')}</div>
+ ${st.chatAct?`<div style="margin-top:4px"><span class="pill on" data-act="hbot">Confirm HBOT · 3 cr</span><span class="pill" data-act="hbotno">Another time</span></div>`:''}
+ <div style="height:70px"></div>
+ <div style="position:sticky;bottom:96px;display:flex;gap:8px;background:var(--bg);padding-top:8px"><input id="msg" placeholder="Message Zach…" style="flex:1;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:22px;padding:12px 16px;font:12.5px Montserrat;outline:none"><div class="ic tap" data-act="send" style="border-radius:50%;background:var(--acc);color:var(--accfg)">${I.send}</div></div>`};
+SC.live={g:'Team',t:'Live consult',dark:1,mvp:0,
+ why:'Doctor or coach by video, for travelling members or a remote Blueprint Reveal, with results shared on screen.',
+ fn:['Secure in-app video with waiting room','Doctor shares charts from the Doctor Console','Notes and follow-ups written to the record','Recording only with consent; licensing check for cross-border consults'],
+ tryit:'Toggle mic and camera, then End.',
+ h:()=>`<div style="height:470px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#3a3a3a,#111);margin-top:10px;position:relative;overflow:hidden"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:120px;height:120px;border-radius:50%;background:#444;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.3);animation:pulse 2s infinite">JD</div></div><div style="position:absolute;top:14px;left:14px;font-size:11px;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:10px;color:#fff"><span class="live"></span> Dr. Jacob Del Rosario · <span id="clock">12:04</span></div><div style="position:absolute;right:14px;bottom:14px;width:92px;height:128px;border-radius:14px;background:${st.cam===false?'#222':'#555'};border:2px solid #111;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff">${st.cam===false?'Camera off':'You'}</div></div>
+ <div class="card" style="background:#1c1c1c;border-color:#333;color:#fff"><div class="k" style="color:#999">Shared on screen</div><div style="font-size:13px;font-weight:600;margin-top:4px">HbA1c trend · baseline to Week 4</div></div>
+ <div class="row" style="justify-content:center;gap:18px;margin-top:16px;color:#fff">${[['mic',I.mic],['cam',I.vid],['scr',I.screen]].map(x=>`<div class="tap" data-act="lv:${x[0]}" style="width:54px;height:54px;border-radius:50%;background:${st[x[0]]===false?'#555':'#2a2a2a'};display:flex;align-items:center;justify-content:center"><span style="width:20px;height:20px;display:block">${x[1]}</span></div>`).join('')}<div class="tap" data-tab="coach" style="width:54px;height:54px;border-radius:50%;background:#e5484d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">End</div></div>`};
+SC.me={g:'Me',t:'Me',mvp:1,
+ why:'Membership, credits, results, community and settings, one tap away.',
+ fn:['Digital black card (tap to open check-in pass)','Monthly credits at a glance','Shortcuts: wallet, results, community, privacy','Dark mode switch'],
+ tryit:'Toggle Dark mode here, or open Wallet.',
+ h:()=>`<div class="h1" style="margin-top:14px">Me</div>
+ <div class="bcard tap" ${go('checkin')} style="margin-top:14px">${lines}<div class="row" style="position:relative"><div style="font-weight:800;letter-spacing:.3em">X / Y</div><div class="ic" style="background:#fff;color:#111">${I.qr}</div></div><div style="position:absolute;bottom:22px;left:22px"><div style="font-size:10px;color:#aaa;letter-spacing:.14em">XY PERFORMANCE · FOUNDER 017</div><div style="font-size:17px;font-weight:700;margin-top:4px">Miguel Reyes</div><div style="font-size:11px;color:#aaa;margin-top:2px">Valid to 14 Jan 2028 · tap to check in</div></div></div>
+ <div class="card tap" ${go('wallet')}><div class="row"><div><div class="sm">May credits</div><div style="font-size:24px;font-weight:700"><span data-count="${st.credits}">${st.credits}</span> <span class="sm">of 25 left</span></div></div><span class="chev">›</span></div><div class="bar" style="margin-top:10px"><i style="width:${st.credits/25*100}%"></i></div><div class="sm" style="margin-top:6px">Expire 31 May · June credits arrive 1 Jun</div></div>
+ <div class="card" style="padding:4px 16px">${li('wallet','Wallet & membership','Credits, entitlements, receipts','<span class="chev">›</span>',go('wallet'))}${li('doc','Results reports','Example report','<span class="chev">›</span>',go('results'))}${li('users','Community & events','3 events this week','<span class="chev">›</span>',go('community'))}${li('lock','Privacy & consents',st.privacy?'Privacy mode on':'Privacy mode off','<span class="chev">›</span>',go('privacy'))}${li('moon','Dark mode','Easy on the eyes at night',`<div class="sw ${st.theme=='dark'?'':'off'}" data-act="theme"></div>`)}</div>`};
+SC.wallet={g:'Me',t:'Wallet & credits',mvp:1,
+ why:'Credits are issued monthly and burn at month end. The wallet is a ledger: every line has a reason.',
+ fn:['Monthly issue on the 1st: Social 8, Performance 25, Longevity 50 (from 100 / 300 / 600 a year)','Reminder on the 1st that new credits are in; nudge mid-month and 3 days before month end if many are left','Balance = sum of ledger; reserve at booking, debit at check-in','Top-up packs at member rates (cards, GCash, Maya)','Entitlements used vs included; guest passes; BIR receipts'],
+ tryit:'Tap Top up to open the sheet and buy a pack.',
+ h:()=>`<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div class="h1" style="margin:10px 0">Wallet</div>
+ <div class="card inv"><div class="k">May credits · issued 1 May</div><div class="row" style="margin-top:6px"><div style="font-size:40px;font-weight:700" data-count="${st.credits}">${st.credits}</div>${ringSvg(st.credits/25,Math.round(st.credits/25*100)+'%','LEFT')}</div><div class="sm">of 25 · expire 31 May 23:59 · do not carry over</div><button class="btn w" data-act="sheet:topup" style="margin-top:12px">Top up</button></div>
+ <div class="h2" style="margin-top:14px">This month</div>
+ <div class="card" style="padding:4px 16px">${st.bookings.slice(2).reverse().map(b=>li(b.ic,b.n,'Reserved · '+b.t,`<span style="font-weight:700;font-size:12px">−${b.cr}</span>`)).join('')}${li('wallet','May monthly credits','1 May · XY Performance','<span style="font-weight:700;font-size:12px">+25</span>')}${li('wallet','April credits expired','30 Apr · 6 unused','<span style="font-weight:700;font-size:12px;color:var(--mut2)">−6</span>')}</div>
+ <div class="h2" style="margin-top:14px">Included this year</div>
+ <div class="card">${[['XY Boost drips',3,8],['Guest passes',6,12],['8-week package',0,1],['Performance review calls',4,11]].map(e=>`<div style="margin:8px 0"><div class="row"><div style="font-size:12px;font-weight:600">${e[0]}</div><div class="sm">${e[1]} of ${e[2]} used</div></div><div class="bar" style="margin-top:5px"><i style="width:${e[1]/e[2]*100}%"></i></div></div>`).join('')}</div>
+ <div class="card" style="padding:4px 16px">${li('doc','Receipts','BIR receipts · card ending 4417')}${li('bolt','Upgrade to XY Longevity','50 credits a month, personal physician','<span class="chev">›</span>','data-act="toast:Your membership team will call you today"')}</div>`};
+SC.results={g:'Me',t:'Results Report',mvp:0,
+ why:'The proof moment that drives renewal and referral: the same markers, the same method, signed by a doctor. Shown here as an example.',
+ fn:['Built automatically at the final retest','Doctor commentary and sign-off before release','Next-goal recommendation (50% package credit rule)','PDF and private share link with expiry'],
+ tryit:'Tap Share privately.',
+ h:()=>`<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div class="k" style="margin-top:12px">Example · Metabolic Reset · 12 weeks</div><div class="h1" style="margin:6px 0 4px">Results Report</div><div class="sm">Results Night · signed by Dr. Del Rosario</div>
+ <div class="card inv"><div class="row"><div><div class="sm">XY Age</div><div style="font-size:34px;font-weight:700" class="val">41.6</div><div class="sm">from 43.0 at baseline</div></div>${ringSvg(.86,'−1.4','YEARS')}</div></div>
+ <div class="card" style="padding:4px 16px">${[['HbA1c','5.8%','5.3%'],['Glucose in range','82%','94%'],['Fat mass','21.4 kg','19.3 kg'],['Lean mass','61.0 kg','61.2 kg'],['Deep sleep','38 min','58 min'],['HRV','49 ms','61 ms']].map((m,i)=>`<div class="li" style="animation:up .4s ${.1+i*.08}s both"><div style="flex:1;font-size:13px;font-weight:600">${m[0]}</div><div class="sm val" style="width:64px;text-align:right">${m[1]}</div><div style="width:20px;text-align:center;color:var(--mut2)">→</div><div class="val" style="width:64px;text-align:right;font-weight:700;font-size:13px">${m[2]}</div></div>`).join('')}</div>
+ <div class="card g"><div style="font-size:12px;font-weight:700">Next goal</div><div class="p" style="font-size:12px">Keep the glucose gains, build strength: Athletic Longevity, 12 weeks.</div></div>
+ <div class="g2"><button class="btn o" style="margin:0" data-act="toast:PDF saved to Files">Download PDF</button><button class="btn" style="margin:0" data-act="sheet:share">Share privately</button></div>`};
+SC.community={g:'Me',t:'Community & events',mvp:0,
+ why:'Lifestyle attracts: belonging, cohorts and events. Health results stay private; community is opt-in.',
+ fn:['Events with RSVP, QR pass and waitlist','Cohort groups per ritual start date','Interest circles and opt-in profiles','Live talks and replays; referral link'],
+ tryit:'RSVP to events and accept the Council invitation.',
+ h:()=>`<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div class="h1" style="margin:10px 0 4px">Community</div><div class="sm">Visible to members only · health data never shown</div>
+ <div class="card inv" style="margin-top:14px"><div class="k">Founders Council · invitation</div><div class="h2" style="margin:6px 0">Dinner with the medical director</div><div class="sm">Fri 14 May · 19:30 · private room</div><button class="btn w" data-act="rsvp:council" style="padding:11px">${st.rsvp.council?'✓ You are attending':'Accept invitation'}</button></div>
+ <div class="h2" style="margin-top:14px">This week at XY</div>
+ <div class="card" style="padding:4px 16px">${[['supper','drop','Glucose Supper Club','Sat 8 May · 8 going'],['breath','wave','Altitude Breath Club','Tue 4 May · 07:00 · 2 cr'],['talk','vid','Live talk: genome and sleep','Wed 5 May · in-app']].map(e=>li(e[1],e[2],e[3],`<span class="pill ${st.rsvp[e[0]]?'on':''}" data-act="rsvp:${e[0]}" style="margin:0">${st.rsvp[e[0]]?'Going':'RSVP'}</span>`)).join('')}</div>
+ <div class="h2" style="margin-top:14px">Your circles</div><div style="margin-top:8px"><span class="pill on">Metabolic Reset · April cohort</span><span class="pill">Golf</span><span class="pill">Early risers</span><span class="pill">Founders 1–88</span></div>
+ <div class="card g tap" data-act="sheet:refer"><div class="row"><div><div style="font-size:12px;font-weight:700">Invite a friend</div><div class="sm">They get a private Blueprint consult</div></div><span class="chev">›</span></div></div>`};
+SC.privacy={g:'Me',t:'Privacy & consents',mvp:1,
+ why:'Privacy as a luxury feature for UHNW members, and Data Privacy Act compliance.',
+ fn:['Privacy mode blurs every value across the app','Discreet notifications: no health values on the lock screen','Who sees what, by role; access history','Consents changeable at once; data export and deletion request'],
+ tryit:'Switch Privacy mode on, then open Blueprint.',
+ h:()=>`<div class="sm tap" data-back="1" style="margin-top:12px">‹ Back</div><div class="h1" style="margin:10px 0 4px">Privacy</div><div class="p">Your data belongs to you. XY uses it only for what you allow.</div>
+ <div class="card"><div class="row"><div><div style="font-size:13px;font-weight:600">Privacy mode</div><div class="sm">Hide numbers on screen in public</div></div><div class="sw ${st.privacy?'':'off'}" data-act="privacy"></div></div><div style="height:1px;background:var(--line);margin:12px 0"></div><div class="row"><div><div style="font-size:13px;font-weight:600">Discreet notifications</div><div class="sm">No health values on the lock screen</div></div><div class="sw ${st.disc?'':'off'}" data-act="disc"></div></div></div>
+ <div class="h2" style="margin-top:14px">Who can see what</div>
+ <div class="card" style="padding:4px 16px">${li('steth','Medical team','Full health record','<span class="sm">Care</span>')}${li('bolt','Coach Zach','Plan, sessions, wearables','<span class="sm">Coaching</span>')}${li('users','Concierge','Bookings and preferences','<span class="sm">Service</span>')}${li('lock','Genome vault','2 named doctors','<span class="sm">Vault</span>')}</div>
+ <div class="card" style="padding:4px 16px">${[['research','Anonymous research'],['photos','Photos and testimonials'],['ai','AI assistance for your team']].map(c=>`<div class="row" style="padding:11px 0;border-bottom:1px solid var(--line)"><div style="font-size:13px;font-weight:600">${c[1]}</div><div class="sw ${st.cons[c[0]]?'':'off'}" data-act="cons:${c[0]}"></div></div>`).join('')}</div>
+ <div class="card" style="padding:4px 16px">${li('doc','Download my data','Full export in 48 hours','<span class="chev">›</span>','data-act="toast:Request sent to the XY Data Protection Officer"')}${li('doc','Access history','Who opened my record','<span class="chev">›</span>','data-act="toast:Dr. Del Rosario · today 08:12 · Coach Zach · yesterday"')}</div>`};
+
+const order=['welcome','consent','week','notifs','checkin','blueprint','marker','genome','plan','book','slot','done','coach','live','me','wallet','results','community','privacy'];
+
+/* ===== render member ===== */
+const phone=document.getElementById('phone');
+function phoneHTML(id){const s=SC[id];const dk=s.dark||st.theme=='dark';return `<div class="notch"></div><div class="status" style="${s.dark?'color:#fff;background:#0a0a0a':''}"><span>9:41</span><span>▮▮▮ ◔</span></div><div class="scr ${st.privacy?'blur':''}" id="scr" style="${s.dark?'background:#0a0a0a;color:#fff':''}">${s.h()}</div>${(id=='welcome'||id=='checkin'||id=='live'||id=='done')?'':tabbar()}<div class="home" style="${s.dark?'background:#fff':''}"></div>`}
+function render(dir){const s=SC[st.cur];phone.className='phone'+(st.theme=='dark'?' dark':'');phone.innerHTML=phoneHTML(st.cur)+(st.sheet?sheetHTML():'');const sc=document.getElementById('scr');sc.classList.add(dir||'fade');
+ animateIn(phone);
+ document.querySelectorAll('#list a').forEach(a=>a.classList.toggle('on',a.dataset.id==st.cur));
+ document.getElementById('notes').innerHTML=`<div class="kk">${s.g} · Screen ${order.indexOf(st.cur)+1} of ${order.length}</div><h2>${s.t}</h2><div class="why">${s.why}</div><span class="tag ${s.mvp?'f':''}">${s.mvp?'MVP · END OF JANUARY 2027':'NEXT · AFTER LAUNCH'}</span><h5>FUNCTIONALITY</h5><ul>${s.fn.map(f=>`<li>${f}</li>`).join('')}</ul><div class="try"><b>Try it:</b> ${s.tryit}</div>`;}
+function animateIn(root){requestAnimationFrame(()=>{root.querySelectorAll('circle.v').forEach(c=>{c.style.strokeDashoffset=c.dataset.off});root.querySelectorAll('[data-count]').forEach(el=>{const t=el.dataset.count;const n=parseFloat(t);if(isNaN(n))return;const mt=t.match(/^[−\-]?\d+(?:\.(\d+))?/);const dec=mt&&mt[1]?mt[1].length:0;const suf=t.replace(/^[−\-\d.]+/,'');const neg=t.startsWith('−');let s0=performance.now();const f=now=>{const k=Math.min(1,(now-s0)/900),e=1-Math.pow(1-k,3);el.textContent=(neg?'−':'')+(Math.abs(n)*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})})}
+function nav(id,dir='push'){if(id==st.cur)return;st.hist.push(st.cur);st.cur=id;st.sheet=null;render(dir)}
+function back(){st.cur=st.hist.pop()||'week';st.sheet=null;render('pop')}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span style="width:18px;height:18px;display:inline-block">${I.check}</span>${msg}`;phone.appendChild(t);setTimeout(()=>t.remove(),3000)}
+function sheetHTML(){const s=st.sheet;let body='';
+ if(s=='topup')body=`<div class="h2">Top up credits</div><div class="sm" style="margin-bottom:12px">Member rates · added to this month</div>${[[10,'₱1,800'],[25,'₱4,250'],[50,'₱8,000']].map((p,i)=>`<div class="card tap" data-act="buy:${p[0]}" style="margin:8px 0"><div class="row"><div><div style="font-weight:700">${p[0]} credits</div><div class="sm">${i==2?'Best value · ':''}valid to 31 May</div></div><div style="font-weight:700">${p[1]}</div></div></div>`).join('')}<div class="sm" style="text-align:center;margin-top:8px">Card ending 4417 · GCash · Maya · prices illustrative</div>`;
+ if(s=='share')body=`<div class="h2">Share privately</div><div class="p" style="margin:6px 0 12px">Creates a view-only link that expires. You can revoke it any time.</div>${li('heart','Your own doctor','Expires in 7 days','<span class="pill on" style="margin:0" data-act="shared">Share</span>')}${li('users','Family member','Expires in 24 hours','<span class="pill" style="margin:0" data-act="shared">Share</span>')}`;
+ if(s=='refer')body=`<div class="h2">Invite a friend</div><div class="p" style="margin:6px 0 12px">Your friend gets a private Blueprint consult with our doctors. You get a thank-you from the Founders Circle.</div><div class="card g row"><div style="font-weight:700;letter-spacing:.1em">XY-MIGUEL-017</div><span class="pill on" style="margin:0" data-act="copied">Copy</span></div><button class="btn" data-act="copied">Send via WhatsApp</button>`;
+ return `<div class="scrim" data-act="close"></div><div class="sheet"><div class="grab"></div>${body}</div>`}
+phone.addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-tab],[data-act],[data-back]');if(!el)return;e.stopPropagation();
+ if(el.dataset.back){back();return}
+ if(el.dataset.go){nav(el.dataset.go);return}
+ if(el.dataset.tab){st.hist=[];st.sheet=null;st.cur=el.dataset.tab;render('fade');return}
+ const [a,v]=el.dataset.act.split(/:(.*)/);
+ const A={
+  flip:()=>{const c=document.getElementById('bc');c.style.transform=c.style.transform?'':'perspective(800px) rotateY(12deg) rotateX(6deg)'},
+  cons:()=>{if(v=='care'){toast('Care consent is required for your programme');return}st.cons[v]=st.cons[v]?0:1;el.classList.toggle('off')},
+  apple:()=>{st.apple=1;render('fade');toast('Apple Health connected')},
+  theme:()=>setTheme(st.theme=='dark'?'light':'dark'),
+  banner:()=>{st.banner=false;el.closest('.banner').style.cssText+='transition:.3s;opacity:0;transform:translateX(40px)';setTimeout(()=>render('fade'),280)},
+  checkin:()=>nav('checkin'),
+  arrive:()=>{st.bookings[0].t='Checked in · 10:24';st.hist=[];st.cur='week';render('fade');toast('Welcome, Miguel. Your room is ready · 2 credits used')},
+  rsvp:()=>{st.rsvp[v]=!st.rsvp[v];render('fade');if(st.rsvp[v])toast('See you there · added to calendar')},
+  privacy:()=>{st.privacy=!st.privacy;render('fade');toast(st.privacy?'Privacy mode on · values hidden':'Privacy mode off')},
+  disc:()=>{st.disc=!st.disc;el.classList.toggle('off')},
+  voice:()=>{const b=document.getElementById('vbtn');const w=document.getElementById('wave');if(b.dataset.on){b.textContent='▶ 2:04';delete b.dataset.on;w.querySelectorAll('rect').forEach(r=>r.style.opacity=.35);return}b.dataset.on=1;b.textContent='❚❚ 0:00';let i=0;const t=setInterval(()=>{if(!b.isConnected||!b.dataset.on){clearInterval(t);return}const r=w.querySelectorAll('rect');if(i<r.length){r[i].style.opacity=1;i++;b.textContent='❚❚ 0:'+String(i*4).padStart(2,'0')}else clearInterval(t)},120)},
+  mk:()=>{st.mk=v;render('fade')},gf:()=>{st.gf=v;st.exp=null;render('fade')},exp:()=>{st.exp=st.exp==v?null:v;render('fade')},
+  log:()=>{st.logged[v]=!st.logged[v];render('fade');if(st.logged[v])toast('Logged · nice work')},
+  bf:()=>{st.bf=v;render('fade')},
+  pick:()=>{st.sel={item:catalog.find(c=>c.id==v),day:1,slot:null,guest:false};if(v=='nad'){toast('NAD IV needs doctor approval · request sent');return}nav('slot')},
+  day:()=>{st.sel.day=+v;st.sel.slot=null;render('fade')},
+  slot:()=>{st.sel.slot=+v;render('fade')},
+  guest:()=>{st.sel.guest=!st.sel.guest;el.classList.toggle('off')},
+  confirm:()=>{const c=st.sel.item;const days=['Mon 3','Tue 4','Wed 5','Thu 6','Fri 7','Sat 8'],times=['09:00','09:30','10:00','10:30','11:00','14:00','15:00','16:00','17:30'];st.credits-=c.cr;st.bookings.push({n:c.n,t:`${days[st.sel.day]} May · ${times[st.sel.slot]}`,where:'Longevity Lounge',cr:c.cr,ic:c.ic});st.hist=[];st.cur='done';render('fade')},
+  hbot:()=>{st.chatAct=false;st.credits-=3;st.chat.push(['me','Confirmed, thanks!']);st.bookings.push({n:'HBOT oxygen chamber',t:'Fri 7 May · 16:00',where:'Longevity Lounge',cr:3,ic:'drop'});render('fade');toast('HBOT booked · Fri 16:00 · 3 credits');reply('Done. Bring water, and no lotion on the day. See you Friday.')},
+  hbotno:()=>{st.chatAct=false;st.chat.push(['me','Another time, thanks.']);render('fade');reply('No problem. I will keep Saturday strength as planned.')},
+  send:()=>{const m=document.getElementById('msg');if(!m.value.trim())return;st.chat.push(['me',m.value.trim()]);render('fade');reply('Thanks Miguel, noted. I will update your plan and confirm in a minute.')},
+  lv:()=>{st[v]=st[v]===false?true:false;render('fade')},
+  sheet:()=>{st.sheet=v;render('fade')},close:()=>{st.sheet=null;render('fade')},
+  buy:()=>{st.credits+=+v;st.sheet=null;render('fade');toast(`${v} credits added · receipt sent`)},
+  shared:()=>{st.sheet=null;render('fade');toast('Private link created · expires automatically')},
+  copied:()=>{st.sheet=null;render('fade');toast('Invite ready to send')},
+  toast:()=>toast(v)};
+ (A[a]||(()=>{}))();});
+phone.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='msg'){phone.querySelector('[data-act="send"]').click()}});
+function reply(text){setTimeout(()=>{const m=document.getElementById('msgs');if(!m)return;const t=document.createElement('div');t.className='chat them typing';t.innerHTML='<span></span><span></span><span></span>';m.appendChild(t);document.getElementById('scr').scrollTop=9999;setTimeout(()=>{st.chat.push(['them',text]);if(st.cur=='coach'){render('fade');document.getElementById('scr').scrollTop=9999}},1400)},400)}
+
+/* ===== staff ===== */
+const tab=document.getElementById('tablet');
+const roles=[['doctor','Doctor',I.steth],['coach','Coach',I.bolt],['concierge','Concierge',I.desk],['tech','Technician',I.tool],['mgmt','Management',I.chart]];
+const queue=[{id:1,m:'Miguel Reyes',tier:'Performance · F017',item:'Week 4 check · HbA1c, CGM, sleep',pri:'y',p:'Review',age:'2 h'},{id:2,m:'Ana Lim',tier:'Longevity · F004',item:'Blueprint Vital · genome + 38 markers',pri:'r',p:'2 flags',age:'5 h'},{id:3,m:'Carlo Tan',tier:'Social',item:'Plan v2 · added IHHT',pri:'gr',p:'Routine',age:'1 d'},{id:4,m:'Bea Cruz',tier:'Rituals · XY Reset',item:'Contraindication check · HBOT',pri:'r',p:'Safety',age:'20 m'}];
+function staffHTML(){const r=st.staff.role;const nav=roles.map(x=>`<div class="nav ${r==x[0]?'on':''}" data-role="${x[0]}">${x[2]}<span>${x[1]}</span></div>`).join('');
+ const head=(k,t,right='')=>`<div class="row" style="margin-bottom:16px"><div><div class="k">${k}</div><div class="h1" style="margin-top:4px">${t}</div></div>${right}</div>`;
+ let m='';
+ if(r=='doctor'){if(st.staff.open){const q=queue.find(x=>x.id==st.staff.open);const signed=st.staff.signed[q.id];
+   m=`<div class="sm tap" data-s="close" style="margin-bottom:10px">‹ Sign-off queue</div>${head(q.tier,q.m,`<span class="chip ${signed?'gr':q.pri}">${signed?'Signed':q.p}</span>`)}
+   <div class="cols" style="grid-template-columns:1.1fr 1fr"><div><div class="card" style="margin:0"><div class="row"><div style="font-weight:700">HbA1c</div><div class="sm">optimal 4.8–5.4</div></div>${chart([5.8,5.6],['Baseline','Week 4','Week 8','Retest'],{min:4.8,max:6.2,band:[4.8,5.4],target:5.3})}</div>
+   <div class="g2" style="margin-top:12px">${[['Glucose in range','94%','+12'],['Deep sleep','52 min','+14'],['HRV','58 ms','+9%'],['Weight','84.1 kg','−1.9']].map(x=>`<div class="kpi"><div class="sm">${x[0]}</div><div class="n" style="font-size:20px">${x[1]}</div><div class="sm">${x[2]} since baseline</div></div>`).join('')}</div>
+   <div class="card g" style="margin-top:12px"><div class="k">Flags</div><div style="font-size:12.5px;margin-top:6px">No contraindications for HBOT. Genome: carbohydrate sensitivity (strong).</div></div></div>
+   <div><div class="card" style="margin:0"><div class="row"><div class="k">AI draft · for your review</div><span class="chip">Edit before signing</span></div><textarea id="draft" style="margin-top:10px;min-height:200px">${st.staff.draft??'Miguel, your average blood sugar (HbA1c) moved from 5.8% to 5.6% in four weeks, and your glucose is in range 94% of the day. Post-dinner spikes are smaller. Keep the evening walks and lower refined carbs at breakfast. Next check at Week 8.'}</textarea><div class="sm" style="margin-top:8px">Sources: lab result 29 Apr, CGM 5–30 Apr, plan v3. Claims checked against the XY claims library.</div>
+   <div class="row" style="margin-top:12px"><button class="btn o" style="margin:0" data-s="voice">Record voice note</button><button class="btn" style="margin:0" data-s="sign:${q.id}">${signed?'✓ Signed · released':'Sign and release to member'}</button></div></div>
+   <div class="card" style="padding:4px 16px">${li('doc','Plan v3 change','Evening walk added · coach','<span class="chip gr">Approved</span>')}${li('drop','NAD IV request','Member asked via app','<span class="pill on" style="margin:0" data-s="toast:NAD IV approved · member notified">Approve</span>')}${li('vid','Book video follow-up','Week 8 · 15 min','<span class="chev">›</span>','data-s="toast:Video consult booked for 31 May"')}</div></div></div>`}
+  else m=`${head('Dr. Jacob Del Rosario · Monday 3 May','Sign-off queue',`<div class="row" style="gap:8px"><span class="chip r">2 urgent</span><span class="chip">${queue.length-Object.keys(st.staff.signed).length} open</span></div>`)}
+  <div class="g2" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">${[['Results to sign',queue.length-Object.keys(st.staff.signed).length],['Consults today','6'],['Avg sign-off','3.2 h'],['Incidents','0']].map(x=>`<div class="kpi"><div class="sm">${x[0]}</div><div class="n" data-count="${x[1]}">${x[1]}</div></div>`).join('')}</div>
+  <div class="card" style="margin:0;padding:6px 10px"><table class="tbl"><tr><th>MEMBER</th><th>ITEM</th><th>PRIORITY</th><th>WAITING</th><th></th></tr>${queue.map(q=>`<tr class="tap" data-s="open:${q.id}"><td><b>${q.m}</b><div class="sm">${q.tier}</div></td><td>${q.item}</td><td><span class="chip ${st.staff.signed[q.id]?'gr':q.pri}">${st.staff.signed[q.id]?'Signed':q.p}</span></td><td class="sm">${q.age}</td><td class="chev">›</td></tr>`).join('')}</table></div>
+  <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:16px"><div class="card" style="margin:0"><div class="k">Today's consults</div>${li('vid','09:30 · Ana Lim','Blueprint Reveal · in person')}${li('vid','11:00 · Miguel Reyes','Video · Week 4 check')}${li('vid','15:30 · New prospect','Discovery with doctor')}</div><div class="card" style="margin:0"><div class="k">On site now</div>${li('steth','Dr. Carlos Santos','Co-medical director','<span class="live"></span>')}${li('heart','Nurse Ria','HBOT and IHHT room','<span class="live"></span>')}${li('heart','Nurse Joy','IV suite','<span class="live"></span>')}</div></div>`}
+ if(r=='coach'){m=`${head('Coach Zach Pena · 18 clients','Clients this week')}
+  <div class="cols" style="grid-template-columns:1.2fr 1fr"><div class="card" style="margin:0;padding:6px 10px"><table class="tbl"><tr><th>CLIENT</th><th>ADHERENCE</th><th>TREND</th><th>FLAG</th></tr>${[['Miguel Reyes',.82,[49,52,55,58],'Travel 10–12 May'],['Ana Lim',.64,[60,58,57,55],'HRV falling'],['Carlo Tan',.91,[40,42,45,47],''],['Bea Cruz',.38,[50,49,47,46],'No sync 3 days']].map(c=>`<tr><td><b>${c[0]}</b></td><td style="width:130px"><div class="prog"><i style="width:${c[1]*100}%"></i></div><div class="sm">${Math.round(c[1]*100)}%</div></td><td>${spark(c[2])}</td><td>${c[3]?`<span class="chip ${c[1]<.5?'r':'y'}">${c[3]}</span>`:'<span class="chip gr">On track</span>'}</td></tr>`).join('')}</table></div>
+  <div class="card" style="margin:0"><div class="row"><div><div class="k">Reply to Miguel</div><div class="sm">AI draft from chat, plan and wearables</div></div><span class="chip">Draft</span></div><textarea style="margin-top:10px">Done. Bring water, and no lotion on the day. See you Friday. I have also put a hotel version of Tuesday's session in your plan for Singapore.</textarea><button class="btn" data-s="sendc" style="margin-top:10px">${st.staff.coachSent?'✓ Sent to Miguel':'Send as Coach Zach'}</button><div class="sm" style="margin-top:8px">The member sees a message from you. AI drafts are never sent automatically.</div></div></div>`}
+ if(r=='concierge'){const arr=[['09:20','Ana Lim','Blueprint Reveal','Green tea · no music'],['10:24','Miguel Reyes','Avacura · Room 2','Sparkling water · towel warm'],['11:00','Carlo Tan + guest','IHHT · guest pass','First visit for guest'],['12:30','Bea Cruz','XY Reset · HBOT','Nurse check first']];
+  m=`${head('Longevity Lounge · Monday 3 May','Front desk',`<span class="sm"><span class="live"></span> live</span>`)}
+  <div class="cols" style="grid-template-columns:1fr 1.1fr"><div class="card" style="margin:0"><div class="k">Arrivals</div>${arr.map((a,i)=>li('users',`${a[0]} · ${a[1]}`,`${a[2]} · ${a[3]}`,st.staff.arr[i]?'<span class="chip gr">In</span>':`<span class="pill on" style="margin:0" data-s="arr:${i}">Check in</span>`)).join('')}</div>
+  <div><div class="k" style="margin-bottom:8px">Rooms and machines</div><div class="g2" style="grid-template-columns:repeat(3,1fr)">${[['HBOT','In session','Bea · 32 min left',.45],['Avacura 1','Cleaning','UV-C · 4 min',.8],['Avacura 2','Free','Next 11:30',0],['IHHT 1','In session','Carlo · 12 min',.7],['Powercab','Warming up','Ready 10:30',.6],['XY Sensory','Free','Next 19:30',0]].map(x=>`<div class="mach"><div style="font-weight:700">${x[0]}</div><div class="st"><span class="chip ${x[1]=='Free'?'gr':x[1]=='Cleaning'||x[1]=='Warming up'?'y':''}">${x[1]}</span></div><div class="sm" style="margin-top:6px">${x[2]}</div><div class="prog"><i style="width:${x[3]*100}%"></i></div></div>`).join('')}</div>
+  <div class="card g" style="margin-top:12px"><div class="k">WhatsApp inbox · shared with XY Concierge agent</div>${li('coach','Ana Lim','Can my husband join the dinner on Friday?','<span class="chip y">Needs you</span>')}${li('coach','Prospect · event QR','Asked for a Blueprint price','<span class="chip gr">Agent replied 40 s</span>')}</div></div></div>`}
+ if(r=='tech'){const s=st.staff.sessions[2];m=`${head('Technician tablet · Room 2','Avacura thermo-contrast')}
+  <div class="cols" style="grid-template-columns:1fr 1fr"><div class="card inv" style="margin:0"><div class="k">Current member</div><div class="h2" style="margin:6px 0">Miguel Reyes · F017</div><div class="sm">Checked in 10:24 · programme Metabolic Reset · no contraindications</div><div style="font-size:56px;font-weight:700;margin:20px 0 6px" id="tm">${String(s.left).padStart(2,'0')}:00</div><div class="sm">minutes left of 25</div><div class="bar" style="margin-top:12px"><i style="width:${(25-s.left)/25*100}%"></i></div><div class="row" style="margin-top:14px"><button class="btn w" style="margin:0" data-s="pause">Pause</button><button class="btn w" style="margin:0" data-s="end">End session</button></div></div>
+  <div class="card" style="margin:0"><div class="k">After session · cleaning checklist</div>${[['uv','Run UV-C cycle (4 min)'],['towel','Replace towel and cover'],['wipe','Wipe handles and screen'],['cons','Log consumables used'],['ok','Machine ready for next member']].map(c=>`<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font-size:13px">${c[1]}</div><div class="chk ${st.staff.clean[c[0]]?'on':''}" data-s="cl:${c[0]}">${st.staff.clean[c[0]]?I.check:''}</div></div>`).join('')}<button class="btn o" data-s="toast:Fault reported to Ops and HF Concepts remote support">Report a fault</button></div></div>`}
+ if(r=='mgmt'){m=`${head('XY OS · weekly view · targets from the financial plan','Management dashboard')}
+  <div class="g2" style="grid-template-columns:repeat(4,1fr)">${[['Members','164','target 164 mid-2027'],['Founders seats','71 / 88','17 left'],['Revenue May (MTD)','₱6.2M','plan ₱27.5M/month'],['Gross margin','78%','plan 78%']].map(x=>`<div class="kpi"><div class="sm">${x[0]}</div><div class="n">${x[1]}</div><div class="sm">${x[2]}</div></div>`).join('')}</div>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr;margin-top:16px"><div class="card" style="margin:0"><div class="k">Machine utilisation this week</div>${[['HBOT',.86],['Avacura (2)',.74],['IHHT (2)',.61],['XY Sensory',.92],['Powercab',.38],['Neurofeedback',.55]].map(x=>`<div style="margin:10px 0"><div class="row"><div style="font-size:12px;font-weight:600">${x[0]}</div><div class="sm">${Math.round(x[1]*100)}%</div></div><div class="bar" style="margin-top:5px"><i style="width:${x[1]*100}%"></i></div></div>`).join('')}</div>
+  <div class="card" style="margin:0"><div class="k">Sales and retention</div>${li('bolt','Speed to lead','42 s median · target 60 s','<span class="chip gr">OK</span>')}${li('users','Blueprint conversion','38% of discovery calls','<span class="chip y">Watch</span>')}${li('wallet','Credits used (April)','76% · 24% expired','<span class="chip y">Watch</span>')}${li('heart','At-risk members','3 · tasks created','<span class="chip r">Act</span>')}</div></div>`}
+ return `<div class="side"><div style="font-weight:800;letter-spacing:.25em;font-size:13px;padding:6px 12px 18px">X / Y<div class="sm" style="letter-spacing:.1em;margin-top:4px">STAFF</div></div>${nav}<div style="flex:1"></div><div class="nav" data-s="theme">${st.theme=='dark'?I.sun:I.moon}<span>${st.theme=='dark'?'Light':'Dark'} mode</span></div></div><div class="main" id="smain">${m}</div>`}
+function renderStaff(){tab.className='tablet'+(st.theme=='dark'?' dark':'');tab.innerHTML=staffHTML();animateIn(tab)}
+let timer=null;
+tab.addEventListener('click',e=>{const el=e.target.closest('[data-role],[data-s]');if(!el)return;const S=st.staff;
+ if(el.dataset.role){S.role=el.dataset.role;S.open=null;renderStaff();return}
+ const [a,v]=el.dataset.s.split(/:(.*)/);
+ if(a=='theme')setTheme(st.theme=='dark'?'light':'dark');
+ if(a=='open'){S.open=+v;S.draft=null;renderStaff()}
+ if(a=='close'){S.open=null;renderStaff()}
+ if(a=='sign'){S.draft=document.getElementById('draft').value;S.signed[v]=1;renderStaff();stoast('Signed and released · Miguel notified without values')}
+ if(a=='voice')stoast('Recording… voice note attached');
+ if(a=='sendc'){S.coachSent=true;renderStaff();stoast('Sent to Miguel as Coach Zach')}
+ if(a=='arr'){S.arr[v]=1;renderStaff();stoast('Checked in · credits debited · room notified')}
+ if(a=='cl'){S.clean[v]=!S.clean[v];renderStaff();if(Object.values(S.clean).filter(Boolean).length==5)stoast('Room 2 ready · next member at 11:30')}
+ if(a=='end'){S.sessions[2].left=0;renderStaff();stoast('Session logged · start cleaning checklist')}
+ if(a=='pause')stoast('Session paused · nurse notified');
+ if(a=='toast')stoast(v);});
+function stoast(msg){const t=document.createElement('div');t.className='toast';t.style.cssText='left:auto;right:24px;top:24px;width:360px;position:fixed';t.innerHTML=`<span style="width:18px;height:18px;display:inline-block">${I.check}</span>${msg}`;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
+setInterval(()=>{if(st.staff.role=='tech'&&st.staff.sessions[2].left>0&&!document.getElementById('staffView').classList.contains('hide')){const el=document.getElementById('tm');if(!el)return;let [mm,ss]=el.textContent.split(':').map(Number);ss--;if(ss<0){ss=59;mm--}if(mm<0)return;el.textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')}},1000);
+setInterval(()=>{if(st.cur=='checkin'){const q=document.querySelector('#phone .qr');if(q)q.outerHTML=qr()}},30000);
+
+/* ===== view switch, theme, list, board ===== */
+function setTheme(t){st.theme=t;document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));render('fade');renderStaff();if(!document.getElementById('board').classList.contains('hide'))buildBoard()}
+document.querySelectorAll('#themeSeg button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+function setView(v){document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));document.getElementById('memberView').classList.toggle('hide',v!='member');document.getElementById('staffView').classList.toggle('hide',v!='staff');const bd=document.getElementById('board');bd.classList.toggle('on',v=='board');bd.classList.toggle('hide',v!='board');if(v=='board')buildBoard();if(v=='staff')renderStaff();history.replaceState(null,'','#'+v)}
+document.querySelectorAll('#viewSeg button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+let g='';document.getElementById('list').innerHTML=order.map((id,i)=>{const s=SC[id];let h='';if(s.g!=g){g=s.g;h=`<h4>${g.toUpperCase()}</h4>`}return h+`<a data-id="${id}"><b>${String(i+1).padStart(2,'0')}</b>${s.t}</a>`}).join('');
+document.querySelectorAll('#list a').forEach(a=>a.onclick=()=>{st.hist=[];st.sheet=null;st.cur=a.dataset.id;if(a.dataset.id=='slot'&&!st.sel.item)st.sel={item:catalog[0],day:1,slot:3,guest:false};render('fade')});
+function buildBoard(){const keep=st.cur;if(!st.sel.item)st.sel={item:catalog[0],day:1,slot:3,guest:false};document.getElementById('board').innerHTML=order.map((id,i)=>{st.cur=id;return `<div class="bcell"><div class="cap"><span>${String(i+1).padStart(2,'0')}</span>${SC[id].t.toUpperCase()}</div><div class="phone ${st.theme=='dark'?'dark':''}" data-bid="${id}">${phoneHTML(id)}</div></div>`}).join('');st.cur=keep;st.notifs=0;animateIn(document.getElementById('board'));
+ document.querySelectorAll('#board .phone').forEach(p=>p.onclick=()=>{st.hist=[];st.cur=p.dataset.bid;setView('member');render('fade')})}
+const h=location.hash.slice(1);
+render('fade');renderStaff();
+if(h=='staff'||h=='board')setView(h);
+</script></body></html>
